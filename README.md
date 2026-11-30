@@ -20,7 +20,7 @@ chmod +x ytta
 ./ytta --browser firefox
 ```
 
-**Test status:** macOS (Apple Silicon + Intel) and Linux (ARM64) are verified end to end — search, resolve, playback, pause, and stop all work. Windows binaries are build-verified only: input handling, key bindings, and the mpv named-pipe IPC have not been run on real Windows yet. Treat Windows as beta.
+**Test status:** macOS (Apple Silicon + Intel) and Linux (ARM64) are verified end to end — search, resolve, playback, pause, and stop all work. Windows binaries are build-verified only: input handling, key bindings, and the mpv named-pipe IPC have not been run on real Windows yet. Treat Windows as beta. The Windows dependency bootstrap was exercised for real (pinned `yt-dlp.exe` and the `mpv` 7z download + extraction, both producing valid PE binaries), but only from macOS — not executed on Windows itself.
 
 ## Requirements
 
@@ -39,6 +39,8 @@ winget install yt-dlp mpv
 ```
 
 YTTA checks both on startup and prints the matching install command if one is missing.
+
+On Windows there is nothing to install: if `yt-dlp` or `mpv` is not on `PATH`, YTTA downloads pinned builds into `%LOCALAPPDATA%\ytta\bin` on first run (~55 MB download, ~150 MB unpacked) and uses them automatically. Pinned versions ship inside each release — when upstream breaks them, a new YTTA release carries the fix.
 
 Keep `yt-dlp` current (`yt-dlp -U` or `brew upgrade yt-dlp`). Old builds hand out googlevideo URLs that fail with HTTP 403 and playback never starts.
 
